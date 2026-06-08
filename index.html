@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p5.js 포트폴리오</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 배경 SVG 데코 -->
+  <div class="bg-deco" aria-hidden="true">
+    <svg class="bg-svg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- 큰 원 장식들 -->
+      <circle cx="80" cy="120" r="180" fill="none" stroke="#f0a8c0" stroke-width="1.2" opacity="0.5"/>
+      <circle cx="80" cy="120" r="120" fill="none" stroke="#f0a8c0" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="1150" cy="700" r="220" fill="none" stroke="#d4a8e0" stroke-width="1.2" opacity="0.4"/>
+      <circle cx="1150" cy="700" r="150" fill="none" stroke="#d4a8e0" stroke-width="0.8" opacity="0.35"/>
+      <!-- 리본 느낌 구불선 -->
+      <path d="M0,200 Q200,150 400,200 T800,180 T1200,200" fill="none" stroke="#f5b8d0" stroke-width="1" opacity="0.45"/>
+      <path d="M0,210 Q200,160 400,210 T800,190 T1200,210" fill="none" stroke="#f5b8d0" stroke-width="0.6" opacity="0.3"/>
+      <!-- 왼쪽 위 체리꽃 군집 -->
+      <g opacity="0.55">
+        <circle cx="30" cy="30" r="5" fill="#f7c5d8"/>
+        <circle cx="50" cy="20" r="4" fill="#f0a8c0"/>
+        <circle cx="70" cy="35" r="6" fill="#f7c5d8"/>
+        <circle cx="55" cy="50" r="4" fill="#f0a8c0"/>
+        <circle cx="35" cy="55" r="5" fill="#f7c5d8"/>
+        <circle cx="15" cy="45" r="3" fill="#f0a8c0"/>
+        <circle cx="90" cy="20" r="3" fill="#f7c5d8"/>
+        <circle cx="100" cy="45" r="5" fill="#f0a8c0"/>
+      </g>
+      <!-- 오른쪽 위 별 군집 -->
+      <g opacity="0.5">
+        <polygon points="1120,20 1123,30 1133,30 1125,36 1128,46 1120,40 1112,46 1115,36 1107,30 1117,30" fill="#f7d4e8" transform="scale(0.6) translate(700,0)"/>
+        <polygon points="1160,40 1162,47 1169,47 1163,51 1165,58 1160,54 1155,58 1157,51 1151,47 1158,47" fill="#e8b8d4" transform="scale(0.6) translate(700,0)"/>
+        <polygon points="1180,10 1182,17 1189,17 1183,21 1185,28 1180,24 1175,28 1177,21 1171,17 1178,17" fill="#f7c5d8" transform="scale(0.6) translate(700,0)"/>
+      </g>
+      <!-- 흩뿌린 작은 원들 (반짝임) -->
+      <circle cx="200" cy="60" r="2.5" fill="#f0a8c0" opacity="0.6"/>
+      <circle cx="350" cy="30" r="2" fill="#d4a8e0" opacity="0.5"/>
+      <circle cx="500" cy="70" r="3" fill="#f7c5d8" opacity="0.55"/>
+      <circle cx="700" cy="40" r="2" fill="#f0a8c0" opacity="0.45"/>
+      <circle cx="900" cy="60" r="2.5" fill="#d4a8e0" opacity="0.5"/>
+      <circle cx="1050" cy="30" r="2" fill="#f7c5d8" opacity="0.55"/>
+      <!-- 하단 리본 장식 -->
+      <path d="M0,750 Q300,720 600,750 T1200,740" fill="none" stroke="#f5b8d0" stroke-width="1.2" opacity="0.4"/>
+      <!-- 오른쪽 아래 꽃 군집 -->
+      <g opacity="0.5">
+        <circle cx="1100" cy="780" r="6" fill="#f7c5d8"/>
+        <circle cx="1130" cy="770" r="4" fill="#f0a8c0"/>
+        <circle cx="1150" cy="790" r="5" fill="#d4a8e0"/>
+        <circle cx="1120" cy="795" r="4" fill="#f7c5d8"/>
+        <circle cx="1160" cy="775" r="3" fill="#f0a8c0"/>
+      </g>
+      <!-- 왼쪽 아래 하트들 -->
+      <g opacity="0.4">
+        <path d="M60,770 C60,763 50,758 45,765 C40,758 30,763 30,770 C30,778 45,786 45,786 C45,786 60,778 60,770Z" fill="#f0a8c0"/>
+        <path d="M100,760 C100,755 93,751 89,756 C85,751 78,755 78,760 C78,766 89,772 89,772 C89,772 100,766 100,760Z" fill="#d4a8e0"/>
+      </g>
+      <!-- 격자 도트 패턴 (은은하게) -->
+      <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+        <circle cx="15" cy="15" r="1" fill="#e8a0c0" opacity="0.25"/>
+      </pattern>
+      <rect width="1200" height="800" fill="url(#dots)"/>
+    </svg>
+  </div>
+
+  <header>
+    <div class="crown" aria-hidden="true">♛</div>
+    <p class="subtitle">✦ Creative Coding Portfolio ✦</p>
+    <h1>p5.js Visual Portfolio Assignment Set</h1>
+    <p class="desc">💕한 학기동안 열심히 만든 작품💕</p>
+    <div class="ribbon-divider" aria-hidden="true">
+      <span class="ribbon-line"></span>
+      <span class="ribbon-gem">◆</span>
+      <span class="ribbon-line"></span>
+    </div>
+  </header>
+
+  <main id="projects">
+
+    <div class="card" style="--delay:0s">
+      <div class="card-badge static-badge">Static · 01</div>
+      <div class="card-title">Assignment I</div>
+      <div class="cell">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <iframe src="sample1/index.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-desc">추상화 그리기 - 도형으로 그린 곰돌이 가족 🐻</div>
+    </div>
+
+    <div class="card" style="--delay:0.1s">
+      <div class="card-badge dynamic-badge">Dynamic · 04</div>
+      <div class="card-title">Assignment IV</div>
+      <div class="cell">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <iframe src="sample4/index.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-desc">추상화에 시간에 따른 움직임 넣기 - 움직이는 곰돌이 🐻</div>
+    </div>
+
+    <div class="card" style="--delay:0.2s">
+      <div class="card-badge static-badge">Static · 02</div>
+      <div class="card-title">Assignment II</div>
+      <div class="cell">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <iframe src="sample2/index.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-desc">캐릭터 그리기 - 나를 묘사하는 캐리커처 👧</div>
+    </div>
+
+    <div class="card" style="--delay:0.3s">
+      <div class="card-badge dynamic-badge">Dynamic · 03</div>
+      <div class="card-title">Assignment III</div>
+      <div class="cell">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <iframe src="sample3/index.html" loading="lazy"></iframe>
+      </div>
+      <div class="card-desc">움직이는 캐릭터 - 마우스를 따라 움직이는 나 💫</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-deco">✦</span>
+    <span>made with p5.js &amp; ♡</span>
+    <span class="footer-deco">✦</span>
+  </footer>
+
+</body>
+</html>
